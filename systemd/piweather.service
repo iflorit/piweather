@@ -1,0 +1,14 @@
+[Unit]
+Description=piweather display service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/piweather
+ExecStart=/home/pi/piweather/.venv/bin/python -m piweather
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

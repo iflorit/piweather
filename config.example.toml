@@ -1,0 +1,15 @@
+[[locations]]
+name = "Barcelona"
+latitude = 41.3888
+longitude = 2.159
+
+[[locations]]
+name = "Madrid"
+latitude = 40.4168
+longitude = -3.7038
+
+[settings]
+units = "metric"        # "metric" | "imperial"
+refresh_interval = 600  # seconds
+theme = "auto"          # "light" | "dark" | "auto"
+brightness = 0.8        # 0.0 – 1.0

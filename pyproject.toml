@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "piweather"
+version = "0.1.0"
+description = "Full-colour weather station for Raspberry Pi Zero W with Waveshare 1.3\" LCD HAT"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "pillow>=10.1",
+    "requests>=2.31",
+    "platformdirs>=4.0",
+]
+
+[project.optional-dependencies]
+pi = ["gpiozero", "spidev", "st7789"]
+dev = ["pygame>=2.5", "pytest>=8.0", "pytest-cov", "respx>=0.21", "httpx>=0.27", "ruff>=0.4"]
+
+[project.scripts]
+piweather = "piweather.__main__:main"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["piweather"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
